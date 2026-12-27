@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { profile } from "@/data/portfolio";
 
 const sections = [
   { id: "about", label: "About" },
@@ -11,7 +10,7 @@ const sections = [
   { id: "contact", label: "Contact me" },
 ];
 
-export function SiteNav({ detail = false }: { detail?: boolean }) {
+export function SiteNav({ detail, shortName }: { detail: boolean; shortName: string }) {
   const nav = useRef<HTMLElement>(null);
   const pending = useRef(false);
   const settleTimer = useRef<number | undefined>(undefined);
@@ -21,6 +20,7 @@ export function SiteNav({ detail = false }: { detail?: boolean }) {
     if (detail) return;
     let frame = 0;
     const update = () => {
+      frame = 0;
       if (pending.current) return;
       const line = (nav.current?.getBoundingClientRect().height ?? 84) + 16;
       let current = "top";
@@ -36,8 +36,7 @@ export function SiteNav({ detail = false }: { detail?: boolean }) {
       }
     };
     const schedule = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(update);
+      if (!frame) frame = window.requestAnimationFrame(update);
     };
     const settle = () => {
       window.clearTimeout(settleTimer.current);
@@ -101,7 +100,7 @@ export function SiteNav({ detail = false }: { detail?: boolean }) {
   };
 
   const link = (id: string, label: string, className: string) => {
-    const content = id === "top" ? <>{profile.shortName}<span>.</span></> : label;
+    const content = id === "top" ? <>{shortName}<span>.</span></> : label;
     const props = {
       className,
       "aria-current": active === id ? "location" as const : undefined,
@@ -114,7 +113,7 @@ export function SiteNav({ detail = false }: { detail?: boolean }) {
   return (
     <nav ref={nav} className="top" aria-label="Main navigation">
       <div className="nav-inner wrap">
-        {link("top", profile.shortName + ".", "brand")}
+        {link("top", shortName + ".", "brand")}
         <div className="nav-links">
           {sections.slice(0, -1).map(({ id, label }) => link(id, label, "navl"))}
         </div>

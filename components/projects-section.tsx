@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import { PreviewImage } from "@/components/preview-image";
 import Link from "next/link";
 import { LinkArrow } from "@/components/link-arrow";
 import { useState } from "react";
-import { cases, courses, projects, type Work } from "@/data/portfolio";
-import { courseEntries, workImages, type Course } from "@/data/work-collections";
+import type { HomeProjects } from "@/data/work-collections";
 import { MotionDot } from "@/components/viewport-motion";
 
 type Filter = "all" | "projects" | "cases";
@@ -13,18 +12,19 @@ const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "All" }, { id: "projects", label: "Projects" }, { id: "cases", label: "Case studies" },
 ];
 
-function Gallery({ work }: { work: Work }) {
-  const images = workImages(work);
+type Card = HomeProjects["entries"][number];
+
+function Gallery({ images }: { images: Card["work"]["images"] }) {
   if (!images.length) return <div className="gallery-empty">Image to be added</div>;
   return <div className="work-gallery" data-count={images.length}>
     {images.map((image) => <div className="gallery-frame" key={image.src}>
-      <Image src={image.src} alt={image.alt} fill unoptimized sizes="(max-width: 767px) 70vw, 38vw" />
+      <PreviewImage {...image} fill unoptimized loading="eager" fetchPriority="low" sizes="(max-width: 767px) 70vw, 38vw" />
     </div>)}
   </div>;
 }
 
-function WorkCard({ work, index, kind, course }: { work: Work; index: number; kind: "Project" | "Case study"; course?: Course }) {
-  const more = course ? courseEntries(course).filter((entry) => entry.slug !== work.slug).length : 0;
+function WorkCard({ work, index, kind, course }: Card) {
+  const more = course?.more ?? 0;
   return <article className={"proj rv" + (index % 2 ? " reversed" : "")}>
     <div className="project-copy">
       <div className="project-meta">
@@ -41,24 +41,14 @@ function WorkCard({ work, index, kind, course }: { work: Work; index: number; ki
         +{more} more {more === 1 ? "case study" : "case studies"} from {course.title} <LinkArrow />
       </Link>}
     </div>
-    <div className="project-visual"><Gallery work={work} /></div>
+    <div className="project-visual"><Gallery images={work.images} /></div>
   </article>;
 }
 
-export function ProjectsSection() {
+export function ProjectsSection({ totals, entries }: HomeProjects) {
   const [filter, setFilter] = useState<Filter>("all");
-  const counts = {
-    projects: projects.length,
-    cases: cases.length + courses.reduce((total, course) => total + course.pendingCases.length, 0),
-  };
-  const entries = [
-    ...projects.map((work) => ({ work, kind: "Project" as const, course: undefined as Course | undefined })),
-    ...cases.filter((work) => !work.courseSlug || courses.find((course) => course.slug === work.courseSlug)?.featuredSlug === work.slug)
-      .map((work) => ({ work, kind: "Case study" as const, course: courses.find((course) => course.slug === work.courseSlug) })),
-  ];
-  const visible = entries.map((entry, index) => ({ ...entry, index })).filter(({ kind }) =>
+  const visible = entries.filter(({ kind }) =>
     filter === "all" || (filter === "projects" ? kind === "Project" : kind === "Case study"));
-  const totals = { all: counts.projects + counts.cases, ...counts };
 
   return <section id="projects" className="projects section">
     <div className="wrap projects-inner">

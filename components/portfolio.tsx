@@ -1,4 +1,8 @@
-import Image from "next/image";
+import portrait from "@/public/images/portrait-cutout.webp";
+import { PreviewImage } from "@/components/preview-image";
+import { SiteNav } from "@/components/site-nav";
+import { ProjectsSection } from "@/components/projects-section";
+import { homeProjects } from "@/data/work-collections";
 import { LinkArrow } from "@/components/link-arrow";
 import { PortfolioWord } from "@/components/portfolio-word";
 import { MotionDot } from "@/components/viewport-motion";
@@ -6,7 +10,9 @@ import { RotatingRoles } from "@/components/rotating-roles";
 import { profile } from "@/data/portfolio";
 import { ToolLogos } from "@/components/tool-logos";
 
-export { SiteNav as Nav } from "@/components/site-nav";
+export function Nav({ detail = false }: { detail?: boolean }) {
+  return <SiteNav detail={detail} shortName={profile.shortName} />;
+}
 
 export function Hero() {
   return (
@@ -20,7 +26,8 @@ export function Hero() {
             <RotatingRoles phrases={profile.rotating} />
           </div>
           <div className="portrait">
-            <Image src={profile.portrait} alt={"Portrait of " + profile.name} width={1086} height={1448} priority unoptimized />
+            <PreviewImage src={portrait.src} fallbackSrc={profile.portrait} alt={"Portrait of " + profile.name}
+              width={portrait.width} height={portrait.height} preload fetchPriority="high" unoptimized />
           </div>
           <div className="hero-message">
             <p>{profile.tagline}</p>
@@ -106,7 +113,9 @@ export function Education() {
   );
 }
 
-export { ProjectsSection as Projects } from "@/components/projects-section";
+export function Projects() {
+  return <ProjectsSection {...homeProjects()} />;
+}
 
 export function Footer() {
   return (

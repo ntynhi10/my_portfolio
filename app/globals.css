@@ -322,10 +322,10 @@ html.skip-home-intro .opening-curtain { display: none; }
     position: absolute;
     inset: 0;
     visibility: hidden;
-    animation: curtain-lift 1s cubic-bezier(.76,0,.24,1) backwards;
+    animation: curtain-lift .48s cubic-bezier(.76,0,.24,1) backwards;
   }
-  .opening-curtain-back { background: #6E9BA0; animation-delay: 1.5s; }
-  .opening-curtain-front { background: #7C5337; color: #FAE9B7; animation-delay: 1.35s; }
+  .opening-curtain-back { background: #6E9BA0; animation-delay: .54s; }
+  .opening-curtain-front { background: #7C5337; color: #FAE9B7; animation-delay: .46s; }
   .opening-curtain-labels {
     position: absolute;
     top: clamp(20px, 4vw, 64px);
@@ -347,7 +347,7 @@ html.skip-home-intro .opening-curtain { display: none; }
     font-weight: 800;
     line-height: 1;
     counter-reset: opening-count var(--n);
-    animation: opening-count-up 1.2s cubic-bezier(.65,0,.35,1) backwards;
+    animation: opening-count-up .42s cubic-bezier(.65,0,.35,1) backwards;
   }
   .opening-count::after { content: counter(opening-count) "%"; }
   .opening-progress {
@@ -359,16 +359,16 @@ html.skip-home-intro .opening-curtain { display: none; }
     background: #FAE9B7;
     transform: scaleX(1);
     transform-origin: left;
-    animation: opening-progress-fill 1.2s cubic-bezier(.65,0,.35,1) backwards;
+    animation: opening-progress-fill .42s cubic-bezier(.65,0,.35,1) backwards;
   }
   .home .hero { overflow-x: clip; }
-  .home .top { animation: opening-fade .7s ease 1.5s backwards; }
+  .home .top { animation: opening-fade .4s ease .54s backwards; }
   .home .portfolio-letter {
-    animation: roll 1.5s cubic-bezier(.2,.8,.2,1) calc(1.6s + var(--i) * .08s) backwards;
+    animation: roll .8s cubic-bezier(.2,.8,.2,1) calc(.6s + var(--i) * .04s) backwards;
   }
-  .home .portrait { animation: plop 1.5s linear 2.3s backwards; }
-  .home .hero-name { animation: hero-from-left 1s cubic-bezier(.2,.8,.2,1) 3.2s backwards; }
-  .home .hero-message p { animation: hero-from-right 1s cubic-bezier(.2,.8,.2,1) 3.35s backwards; }
+  .home .portrait { animation: plop .85s linear .83s backwards; }
+  .home .hero-name { animation: hero-from-left .6s cubic-bezier(.2,.8,.2,1) 1.08s backwards; }
+  .home .hero-message p { animation: hero-from-right .6s cubic-bezier(.2,.8,.2,1) 1.16s backwards; }
   html.skip-home-intro .home .top,
   html.skip-home-intro .home .portfolio-letter,
   html.skip-home-intro .home .portrait,
