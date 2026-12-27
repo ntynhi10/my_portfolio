@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.vercel/
+out/
+tmp/
+content/
+public/cv.pdf
+next-env.d.ts
+design.html
+*.tsbuildinfo
+*.log
+.env*
+!.env.example

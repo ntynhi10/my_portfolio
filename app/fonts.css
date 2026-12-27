@@ -1,0 +1,18 @@
+/* Fontsource provides local WOFF2 faces with font-display: swap and unicode-range. */
+@import "@fontsource/league-spartan/latin-600.css";
+@import "@fontsource/league-spartan/vietnamese-600.css";
+@import "@fontsource/league-spartan/latin-700.css";
+@import "@fontsource/league-spartan/vietnamese-700.css";
+@import "@fontsource/league-spartan/latin-800.css";
+@import "@fontsource/league-spartan/vietnamese-800.css";
+@import "@fontsource/be-vietnam-pro/latin-400.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+@import "@fontsource/be-vietnam-pro/latin-500.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-500.css";
+@import "@fontsource/be-vietnam-pro/latin-600.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+@import "@fontsource/be-vietnam-pro/latin-700.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-700.css";
+
+.font-heading { --font-heading: "League Spartan"; }
+.font-body { --font-body: "Be Vietnam Pro"; }
