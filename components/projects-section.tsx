@@ -14,11 +14,13 @@ const filters: { id: Filter; label: string }[] = [
 
 type Card = HomeProjects["entries"][number];
 
-function Gallery({ images }: { images: Card["work"]["images"] }) {
+function Gallery({ images, eager }: { images: Card["work"]["images"]; eager: boolean }) {
   if (!images.length) return <div className="gallery-empty">Image to be added</div>;
   return <div className="work-gallery" data-count={images.length}>
     {images.map((image) => <div className="gallery-frame" key={image.src}>
-      <PreviewImage {...image} fill unoptimized loading="eager" fetchPriority="low" sizes="(max-width: 767px) 70vw, 38vw" />
+      <PreviewImage {...image} fill unoptimized loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "low" : "auto"} style={{ objectFit: "contain" }}
+        sizes="(max-width: 767px) 70vw, 38vw" />
     </div>)}
   </div>;
 }
@@ -41,7 +43,7 @@ function WorkCard({ work, index, kind, course }: Card) {
         +{more} more {more === 1 ? "case study" : "case studies"} from {course.title} <LinkArrow />
       </Link>}
     </div>
-    <div className="project-visual"><Gallery images={work.images} /></div>
+    <div className="project-visual"><Gallery images={work.images} eager={index === 0} /></div>
   </article>;
 }
 

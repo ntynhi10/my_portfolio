@@ -30,7 +30,10 @@ function workImages(work: Work) {
   return images
     .filter((image, index) => images.findIndex((item) => item.src === image.src) === index)
     .slice(0, 3)
-    .map(({ src, alt }) => ({ src: previews[src] ?? src, fallbackSrc: previews[src] ? src : undefined, alt }));
+    .map(({ src, alt }) => {
+      const preview = previews[src];
+      return preview ? { ...preview, fallbackSrc: src, alt } : { src, alt };
+    });
 }
 
 // Keep the full reports, captions and course material out of the filter's client bundle.
