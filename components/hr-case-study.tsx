@@ -18,7 +18,7 @@ const sections = [
 const figures = [
   {
     title: "HR function diagram",
-    image: "/images/hr-function-structure.png",
+    image: "/images/hr-function-structure.webp",
     fullImage: "/images/hr-function-structure.png",
     width: 2560,
     height: 1889,

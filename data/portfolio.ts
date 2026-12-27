@@ -45,7 +45,7 @@ export const profile = {
   github: "https://github.com/ntynhi10",
   linkedin: "", // [TODO: Add the public LinkedIn URL when provided.]
   location: "Ho Chi Minh City, Vietnam",
-  portrait: "/images/portrait-cutout.png",
+  portrait: "/images/portrait-cutout.webp",
   rotating: ["I map processes", "I specify use cases", "I clarify business rules"],
   tagline: "Eager to learn, open to feedback, and attentive to detail.",
   about: [
@@ -105,11 +105,11 @@ export const projects: Work[] = [
     challenge: "Translate the business needs in the provided BRD into system requirements for organizational data, recruitment, training and employee records.",
     solution: "Mapped HR workflows by role and specified who can take each action, when approval is required and how the system handles exceptions.",
     result: "Mapped four HR modules and documented 36 use cases across three of them, supported by activity diagrams and interface mockups.",
-    image: { src: "/images/hr-staffing-screen.png", alt: "HR staffing plan list with approval statuses and available actions" },
+    image: { src: "/images/hr-staffing-screen-detail.webp", alt: "HR staffing plan list with approval statuses and available actions" },
     artifacts: [
-      { src: "/images/hr-staffing-screen.png", alt: "HR staffing plan list with approval statuses and available actions", caption: "Staffing plan interface showing records, statuses and available actions.", width: 2978, height: 2048 },
-      { src: "/images/hr-function-structure.png", alt: "Functional decomposition of the HR management system", caption: "Functional decomposition of the HR management system and its main modules.", width: 2560, height: 1889 },
-      { src: "/images/hr-approval-activity.png", alt: "Activity diagram for approving or rejecting a staffing plan", caption: "Activity diagram for staffing plan approval, including the required reason for rejection.", width: 2527, height: 2560 },
+      { src: "/images/hr-staffing-screen-detail.webp", alt: "HR staffing plan list with approval statuses and available actions", caption: "Staffing plan interface showing records, statuses and available actions.", width: 2978, height: 2048 },
+      { src: "/images/hr-function-structure.webp", alt: "Functional decomposition of the HR management system", caption: "Functional decomposition of the HR management system and its main modules.", width: 2560, height: 1889 },
+      { src: "/images/hr-approval-activity-detail.webp", alt: "Activity diagram for approving or rejecting a staffing plan", caption: "Activity diagram for staffing plan approval, including the required reason for rejection.", width: 2527, height: 2560 },
     ],
     documents: [{
       title: "HR Software Requirements Specification",
@@ -132,13 +132,13 @@ export const projects: Work[] = [
     challenge: "Present fruit classification results clearly while handling different image inputs and validation failures.",
     solution: "Connected the team’s inference pipeline to Streamlit and tested the upload and camera flows, including warnings for blurry images and unsupported fruit.",
     result: "A Streamlit interface displaying fruit type, freshness, confidence and prediction time, with updated guidance and Docker configuration.",
-    image: { src: "/images/freshlens-success.png", alt: "FreshLens successful apple classification with confidence and latency" },
+    image: { src: "/images/freshlens-success-detail.webp", alt: "FreshLens successful apple classification with confidence and latency" },
     documents: [],
     links: [{ title: "FreshLens GitHub repository", url: "https://github.com/vandat-snk/FreshLens/tree/Nhi" }],
     artifacts: [
-      { src: "/images/freshlens-success.png", alt: "FreshLens successful apple classification with confidence and latency", caption: "Successful apple classification with freshness, confidence and prediction latency.", width: 1783, height: 849 },
-      { src: "/images/freshlens-quality-warning.png", alt: "FreshLens warning for a low-quality camera image", caption: "A quality warning asks the user to retake a blurred camera image.", width: 1917, height: 865 },
-      { src: "/images/freshlens-out-of-scope.png", alt: "FreshLens response to an out-of-scope image", caption: "An out-of-scope response identifies the supported fruit types.", width: 1917, height: 861 },
+      { src: "/images/freshlens-success-detail.webp", alt: "FreshLens successful apple classification with confidence and latency", caption: "Successful apple classification with freshness, confidence and prediction latency.", width: 1783, height: 849 },
+      { src: "/images/freshlens-quality-warning-detail.webp", alt: "FreshLens warning for a low-quality camera image", caption: "A quality warning asks the user to retake a blurred camera image.", width: 1917, height: 865 },
+      { src: "/images/freshlens-out-of-scope-detail.webp", alt: "FreshLens response to an out-of-scope image", caption: "An out-of-scope response identifies the supported fruit types.", width: 1917, height: 861 },
     ],
     sections: [
       { title: "Project context", text: "FreshLens is an academic team application for fruit freshness classification. My contribution focused on the interface and inference integration." },
