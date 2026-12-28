@@ -116,6 +116,10 @@ export const projects: Work[] = [
       url: "/docs/hr-srs-nguyen-thi-yen-nhi.pdf",
       driveUrl: "https://drive.google.com/file/d/1kwdNoiIAFemtl7joAWlKAkSIA9DnjQJ8/view?usp=sharing",
     }],
+    links: [{
+      title: "View in Figma",
+      url: "https://www.figma.com/design/jbnlxUoEpFAQPLE23zbOV1/Project-Nhan-su?node-id=0-1&t=Tqdn5zhUagQgPyvd-1",
+    }],
     sections: [
       { title: "Master data", text: "8 use cases covering organizational units and job titles." },
       { title: "Recruitment", text: "19 use cases covering staffing plans, hiring requests, campaigns and candidate sources." },

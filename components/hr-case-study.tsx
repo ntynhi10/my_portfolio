@@ -150,7 +150,7 @@ export function HrCaseStudy({ work }: { work: Work }) {
 
           <section className="hr-document" aria-labelledby="document">
             <SectionHeading index={7} />
-            <DocumentLinks documents={work.documents} />
+            <DocumentLinks documents={work.documents} links={work.links} />
           </section>
         </article>
       </div>
